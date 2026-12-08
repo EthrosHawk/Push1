@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "Push: The Magicians Ambient Card Duel",
+  "short_name": "Push Duel",
+  "description": "A dark academic fantasy ambient card duel set at Brakebills, featuring Single Player vs. CPU, Local Peer-to-Peer dueling, dynamic room magic manipulation, and high-stakes bluffing.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0806",
+  "theme_color": "#0c0806",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

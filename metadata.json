@@ -1,0 +1,8 @@
+{
+  "name": "Remix Push: The Magicians Ambient Card Duel",
+  "description": "A dark academic fantasy ambient card duel set at Brakebills, featuring Single Player vs. CPU, Local Peer-to-Peer dueling, dynamic room magic manipulation, and high-stakes bluffing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

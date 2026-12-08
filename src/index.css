@@ -1,0 +1,932 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-cinzel: 'Cinzel', serif;
+    --font-decorative: 'Cinzel Decorative', serif;
+  }
+
+  html {
+    background-color: #0c0806;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0c0806;
+    color: #e6dfd5;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    box-sizing: border-box;
+    background-color: #0c0806;
+  }
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-decorative {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+}
+
+.font-mono-numbers {
+  font-family: 'Space Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.96; }
+  25% { opacity: 0.88; }
+  50% { opacity: 1.0; }
+  75% { opacity: 0.84; }
+}
+
+@keyframes runePulse {
+  0%, 100% { opacity: 0.84; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes surgeGlitch {
+  0% { transform: translate(0, 0) scale(1); filter: hue-rotate(0deg) contrast(1); }
+  20% { transform: translate(-3px, 2px) scale(1.03); filter: hue-rotate(90deg) contrast(1.4); }
+  40% { transform: translate(3px, -2px) scale(0.98); filter: hue-rotate(180deg) contrast(1.55); }
+  60% { transform: translate(-2px, -2px) scale(1.02); filter: hue-rotate(270deg) contrast(1.3); }
+  80% { transform: translate(2px, 1px) scale(1.01); filter: hue-rotate(330deg); }
+  100% { transform: translate(0, 0) scale(1); filter: hue-rotate(360deg) contrast(1); }
+}
+
+@keyframes cardGlow {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
+}
+
+@keyframes transmutePulse {
+  0% {
+    border-color: rgba(251, 191, 36, 0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65), 0 0 18px rgba(192, 132, 252, 0.45), inset 0 0 12px rgba(245, 158, 11, 0.25);
+    transform: translateY(-2px) scale(1.02);
+  }
+  35% {
+    border-color: rgba(192, 132, 252, 0.95);
+    box-shadow: 0 0 14px 4px rgba(168, 85, 247, 0.45), 0 0 24px rgba(245, 158, 11, 0.3), inset 0 0 14px rgba(192, 132, 252, 0.28);
+    transform: translateY(-1px) scale(1.01);
+  }
+  70% {
+    border-color: rgba(251, 191, 36, 0.9);
+    box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.4), inset 0 0 10px rgba(245, 158, 11, 0.2);
+    transform: translateY(0) scale(1.005);
+  }
+  100% {
+    border-color: rgba(251, 191, 36, 0.75);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.25), inset 0 0 6px rgba(245, 158, 11, 0.15);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes transmuteSurgePulse {
+  0% {
+    border-color: rgba(192, 132, 252, 1);
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.75), 0 0 24px rgba(245, 158, 11, 0.6), inset 0 0 16px rgba(168, 85, 247, 0.38);
+    transform: translateY(-3px) scale(1.03);
+  }
+  50% {
+    border-color: rgba(251, 191, 36, 1);
+    box-shadow: 0 0 18px 6px rgba(245, 158, 11, 0.55), 0 0 28px rgba(168, 85, 247, 0.55), inset 0 0 16px rgba(251, 191, 36, 0.35);
+    transform: translateY(-1px) scale(1.015);
+  }
+  100% {
+    border-color: rgba(192, 132, 252, 0.8);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.3), inset 0 0 8px rgba(245, 158, 11, 0.15);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes transmuteShimmerSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  25% { opacity: 0.55; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.animate-card-glow {
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.34), inset 0 0 10px rgba(245, 158, 11, 0.2);
+  animation: cardGlow 3s ease-in-out infinite;
+}
+
+.animate-surge-glitch {
+  animation: surgeGlitch 0.65s ease-in-out 2;
+}
+
+.animate-transmute-pulse {
+  animation: transmutePulse 1.3s ease-in-out 3 forwards;
+}
+
+.animate-transmute-surge-pulse {
+  animation: transmuteSurgePulse 1.15s ease-in-out 3 forwards;
+}
+
+.animate-transmute-sweep {
+  animation: transmuteShimmerSweep 1.35s ease-out 2 forwards;
+}
+
+@keyframes cardBackAlive {
+  0%, 100% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotateZ(0.4deg);
+  }
+}
+
+@keyframes cardSheenLoop {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes clockworkSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-card-back-alive {
+  animation: cardBackAlive 4.2s ease-in-out infinite;
+}
+
+.animate-card-sheen {
+  animation: cardSheenLoop 4.8s ease-in-out infinite;
+}
+
+.animate-clockwork-slow {
+  animation: clockworkSpinSlow 24s linear infinite;
+}
+
+.perspective-card {
+  perspective: 900px;
+  contain: layout style;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes rippleGainRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0.95;
+    border-color: rgba(251, 191, 36, 0.95);
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.8), inset 0 0 20px rgba(245, 158, 11, 0.5);
+  }
+  50% {
+    opacity: 0.75;
+    border-color: rgba(252, 211, 77, 0.8);
+    box-shadow: 0 0 45px rgba(245, 158, 11, 0.6), inset 0 0 30px rgba(52, 211, 153, 0.3);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+    border-color: rgba(251, 191, 36, 0);
+    box-shadow: 0 0 60px rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes rippleGainSecondary {
+  0% {
+    transform: translate(-50%, -50%) scale(0.05);
+    opacity: 0.8;
+    border-color: rgba(52, 211, 153, 0.9);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.0);
+    opacity: 0;
+    border-color: rgba(52, 211, 153, 0);
+    box-shadow: 0 0 40px rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes rippleLossRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.95;
+    border-color: rgba(239, 68, 68, 0.95);
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.85), inset 0 0 25px rgba(185, 28, 28, 0.6);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(0.65) rotate(5deg);
+    border-color: rgba(168, 85, 247, 0.9);
+    box-shadow: 0 0 50px rgba(168, 85, 247, 0.7);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5) rotate(-10deg);
+    opacity: 0;
+    border-color: rgba(220, 38, 38, 0);
+    box-shadow: 0 0 70px rgba(220, 38, 38, 0);
+  }
+}
+
+@keyframes ambientFlashGain {
+  0% { opacity: 0; background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, transparent 70%); }
+  35% { opacity: 1; background: radial-gradient(circle, rgba(251, 191, 36, 0.45) 15%, transparent 75%); }
+  100% { opacity: 0; background: radial-gradient(circle, rgba(251, 191, 36, 0) 0%, transparent 70%); }
+}
+
+@keyframes ambientFlashLoss {
+  0% { opacity: 0; background: radial-gradient(circle, rgba(220, 38, 38, 0.4) 0%, rgba(88, 28, 135, 0.45) 50%, transparent 80%); }
+  25% { opacity: 1; background: radial-gradient(circle, rgba(220, 38, 38, 0.5) 10%, rgba(88, 28, 135, 0.5) 55%, transparent 85%); }
+  100% { opacity: 0; background: radial-gradient(circle, rgba(0, 0, 0, 0) 0%, transparent 80%); }
+}
+
+@keyframes floatDelta {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-8px) scale(1.1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-24px) scale(1.0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-36px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes runeRotateWave {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.3); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) rotate(180deg) scale(2.2); opacity: 0; }
+}
+
+.animate-ripple-gain-1 {
+  animation: rippleGainRing 1.25s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+.animate-ripple-gain-2 {
+  animation: rippleGainSecondary 1.4s cubic-bezier(0.15, 0.85, 0.25, 1) 0.15s forwards;
+}
+
+.animate-ripple-loss-1 {
+  animation: rippleLossRing 1.3s cubic-bezier(0.12, 0.8, 0.2, 1) forwards;
+}
+
+.animate-ambient-gain-flash {
+  animation: ambientFlashGain 0.9s ease-out forwards;
+}
+
+.animate-ambient-loss-flash {
+  animation: ambientFlashLoss 1.0s ease-out forwards;
+}
+
+.animate-float-delta {
+  animation: floatDelta 1.4s ease-out forwards;
+}
+
+.animate-rune-wave {
+  animation: runeRotateWave 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar for log scroll */
+.parchment-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.parchment-scroll::-webkit-scrollbar-track {
+  background: rgba(30, 20, 15, 0.4);
+  border-radius: 4px;
+}
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(180, 130, 80, 0.3);
+  border-radius: 4px;
+}
+.parchment-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 130, 80, 0.6);
+}
+
+@keyframes d20Tumble {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.92);
+  }
+  25% {
+    transform: rotateX(180deg) rotateY(120deg) rotateZ(45deg) scale(1.12);
+  }
+  50% {
+    transform: rotateX(360deg) rotateY(240deg) rotateZ(-30deg) scale(0.95);
+  }
+  75% {
+    transform: rotateX(540deg) rotateY(480deg) rotateZ(60deg) scale(1.1);
+  }
+  100% {
+    transform: rotateX(720deg) rotateY(720deg) rotateZ(0deg) scale(1);
+  }
+}
+
+.animate-d20-tumble {
+  animation: d20Tumble 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+@keyframes dealToTopHand {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--deal-from-x, -140px), clamp(120px, 22vh, 210px), 0) scale(0.72) rotate(var(--deal-rot, -11deg));
+    filter: brightness(0.85);
+  }
+  16% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(4px, -5px, 0) scale(1.03) rotate(1.2deg);
+    filter: brightness(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes dealToBottomHand {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--deal-from-x, -140px), calc(-1 * clamp(120px, 22vh, 210px)), 0) scale(0.72) rotate(var(--deal-rot, 11deg));
+    filter: brightness(0.85);
+  }
+  16% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(4px, 5px, 0) scale(1.04) rotate(-1.2deg);
+    filter: brightness(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes deckDealRiffle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  20% {
+    transform: translate3d(3px, -3px, 0) scale(1.03) rotate(1.5deg);
+  }
+  40% {
+    transform: translate3d(-2px, 2px, 0) scale(0.99) rotate(-1deg);
+  }
+  65% {
+    transform: translate3d(3px, -2px, 0) scale(1.02) rotate(1deg);
+  }
+}
+
+.animate-deal-to-top {
+  animation: dealToTopHand 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-deal-to-bottom {
+  animation: dealToBottomHand 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-deck-riffle {
+  animation: deckDealRiffle 340ms ease-in-out 3;
+}
+
+@keyframes cardRevealFlip {
+  0% {
+    transform: perspective(900px) rotateY(88deg) scale(0.92);
+    filter: brightness(0.75);
+  }
+  55% {
+    transform: perspective(900px) rotateY(-8deg) scale(1.06);
+    filter: brightness(1.18) drop-shadow(0 0 18px rgba(251, 191, 36, 0.55));
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-card-reveal {
+  animation: cardRevealFlip 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, filter;
+}
+
+@keyframes revealScoreGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.3), inset 0 0 12px rgba(245, 158, 11, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(251, 191, 36, 0.55), inset 0 0 18px rgba(251, 191, 36, 0.22);
+  }
+}
+
+.animate-reveal-spotlight {
+  animation: revealScoreGlow 2s ease-in-out infinite;
+}
+
+/* Desktop hand card hover expansion for clearer inspection of card art & discipline */
+.hand-card-expand {
+  transform-origin: bottom center;
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .hand-card-expand {
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 280ms ease;
+    will-change: transform;
+  }
+
+  .hand-card-expand:hover {
+    z-index: 45;
+    transform: translate3d(0, -18px, 0) scale(1.32);
+    margin-left: 14px;
+    margin-right: 14px;
+    filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.92));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand-card-expand {
+    transition: none;
+  }
+}
+
+@keyframes eventBannerDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -14px, 0) scale(0.95);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -8px, 0) scale(0.97);
+  }
+}
+
+.animate-event-banner {
+  animation: eventBannerDrop 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes matchVeilFadeOut {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-match-veil-fade {
+  animation: matchVeilFadeOut 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes arcaneCrackPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.animate-crack-pulse {
+  animation: arcaneCrackPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes arcaneCrackPulseIntense {
+  0%, 100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-crack-pulse-intense {
+  animation: arcaneCrackPulseIntense 1.85s ease-in-out infinite;
+}
+
+/* Room Resonance UI Chrome Chromatic Palette Overrides */
+[data-room-resonance="true"] .resonance-header {
+  background-color: var(--res-chrome-bg) !important;
+  border-color: var(--res-border) !important;
+  box-shadow: 0 4px 20px var(--res-glow);
+}
+
+[data-room-resonance="true"] .resonance-panel {
+  background-color: var(--res-panel-bg) !important;
+  border-color: var(--res-border) !important;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.85), 0 0 22px var(--res-glow) !important;
+}
+
+[data-room-resonance="true"] .resonance-table-rim {
+  border-color: var(--res-border-strong) !important;
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.92), 0 0 32px var(--res-glow) !important;
+}
+
+[data-room-resonance="true"] .resonance-cta {
+  background-image: linear-gradient(to right, var(--res-cta-from), var(--res-cta-to)) !important;
+  color: var(--res-cta-text) !important;
+  border-color: var(--res-border-strong) !important;
+  box-shadow: 0 6px 18px var(--res-glow) !important;
+}
+
+[data-room-resonance="true"] .resonance-wordmark,
+[data-room-resonance="true"] .resonance-accent-text {
+  color: var(--res-accent) !important;
+}
+
+[data-room-resonance="true"] .resonance-chip {
+  background-color: var(--res-chrome-bg) !important;
+  border-color: var(--res-border) !important;
+  color: var(--res-text) !important;
+}
+
+[data-room-resonance="true"] .resonance-modal-frame {
+  background-color: var(--res-chrome-bg) !important;
+  border-color: var(--res-border-strong) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 38px var(--res-glow) !important;
+}
+
+[data-room-resonance="true"] .resonance-modal-bar {
+  background-color: var(--res-panel-bg) !important;
+  border-color: var(--res-border) !important;
+}
+
+[data-room-resonance="true"] .resonance-progress-fill {
+  background-image: linear-gradient(to right, var(--res-accent-strong), var(--res-accent)) !important;
+  box-shadow: 0 0 16px var(--res-glow) !important;
+}
+
+@keyframes victoryCrestPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(14px);
+    filter: blur(4px);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.03) translateY(0);
+    filter: blur(0px);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(0.98) translateY(-4px);
+  }
+}
+
+@keyframes victoryModalEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-victory-crest {
+  animation: victoryCrestPop 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-victory-modal-enter {
+  animation: victoryModalEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes arcaneStressPulse {
+  0%, 100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-arcane-stress-pulse {
+  animation: arcaneStressPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes cardBreathingIdle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.016);
+  }
+}
+
+@keyframes cardBreathingSpellChain {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.032);
+  }
+}
+
+.animate-card-breathe {
+  animation: cardBreathingIdle 3.8s ease-in-out infinite;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.58), 0 0 10px rgba(245, 158, 11, 0.16);
+  will-change: transform;
+}
+
+.animate-card-breathe-chain {
+  animation: cardBreathingSpellChain 1.85s ease-in-out infinite;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.68), 0 0 16px rgba(34, 211, 238, 0.48), 0 0 8px rgba(251, 191, 36, 0.32);
+  will-change: transform;
+}
+
+.hand-card-expand:hover .animate-card-breathe,
+.hand-card-expand:hover .animate-card-breathe-chain {
+  animation-play-state: paused;
+}
+
+@keyframes rarityAuroraShift {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0.45;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.8;
+  }
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.45;
+  }
+}
+
+@keyframes rarityRuneOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rarityRuneOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-rarity-aurora {
+  background-size: 220% 220%;
+  animation: rarityAuroraShift 7s ease-in-out infinite;
+}
+
+.animate-rarity-runes {
+  animation: rarityRuneOrbit 28s linear infinite;
+}
+
+.animate-rarity-runes-reverse {
+  animation: rarityRuneOrbitReverse 36s linear infinite;
+}
+
+@keyframes turnIndicatorRing {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.78;
+  }
+  65% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+.animate-turn-ring {
+  animation: turnIndicatorRing 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes avatarAbilityReveal {
+  0% {
+    opacity: 0.45;
+    transform: translateY(4px) scale(0.985);
+    filter: brightness(1.22);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-avatar-ability-reveal {
+  animation: avatarAbilityReveal 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dustMoteFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: calc(var(--mote-op, 0.4) * 0.35);
+  }
+  35% {
+    transform: translate3d(calc(var(--mote-dx, 18px) * 0.65), calc(var(--mote-dy, -22px) * 0.55), 0) scale(1.15);
+    opacity: var(--mote-op, 0.4);
+  }
+  70% {
+    transform: translate3d(calc(var(--mote-dx, 18px) * -0.45), var(--mote-dy, -22px), 0) scale(0.95);
+    opacity: calc(var(--mote-op, 0.4) * 0.65);
+  }
+}
+
+.animate-dust-mote {
+  animation: dustMoteFloat var(--mote-dur, 12s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+@keyframes lowDeckStackPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.45));
+  }
+  50% {
+    transform: scale(1.038);
+    filter: drop-shadow(0 0 18px rgba(244, 63, 94, 0.85));
+  }
+}
+
+@keyframes lowDeckAuraRing {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-low-deck-pulse {
+  animation: lowDeckStackPulse 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, filter;
+}
+
+.animate-low-deck-aura {
+  animation: lowDeckAuraRing 1.45s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle Arcane Glow Hover Pulse for Hand Cards (Brakebills & Original Modes) */
+@keyframes arcaneHoverAuraPulse {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.76;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes arcaneHoverRimPulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes arcaneHoverShimmer {
+  0% {
+    transform: translateX(-150%) skewX(-18deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.34;
+  }
+  55% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes arcaneOuterGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(var(--arcane-glow-rgb, 245, 158, 11), 0.32))
+      drop-shadow(0 0 18px rgba(var(--arcane-glow-rgb, 245, 158, 11), 0.16));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(var(--arcane-glow-rgb, 245, 158, 11), 0.62))
+      drop-shadow(0 0 28px rgba(var(--arcane-glow-rgb, 245, 158, 11), 0.34));
+  }
+}
+
+.animate-arcane-hover-aura {
+  animation: arcaneHoverAuraPulse 1.85s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-arcane-hover-rim {
+  animation: arcaneHoverRimPulse 1.85s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.animate-arcane-hover-shimmer {
+  animation: arcaneHoverShimmer 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) {
+  .arcane-card-hover-pulse:hover,
+  .arcane-card-hover-pulse:focus-visible {
+    animation: arcaneOuterGlowPulse 1.85s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-breathe,
+  .animate-card-breathe-chain,
+  .animate-rarity-aurora,
+  .animate-rarity-runes,
+  .animate-rarity-runes-reverse,
+  .animate-turn-ring,
+  .animate-avatar-ability-reveal,
+  .animate-dust-mote,
+  .animate-low-deck-pulse,
+  .animate-low-deck-aura,
+  .animate-arcane-hover-aura,
+  .animate-arcane-hover-rim,
+  .animate-arcane-hover-shimmer,
+  .arcane-card-hover-pulse:hover,
+  .arcane-card-hover-pulse:focus-visible {
+    animation: none;
+  }
+
+  .arcane-card-hover-pulse:hover,
+  .arcane-card-hover-pulse:focus-visible {
+    filter: drop-shadow(0 0 10px rgba(var(--arcane-glow-rgb, 245, 158, 11), 0.42));
+  }
+}

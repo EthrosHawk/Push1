@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Push: The Magicians Ambient Card Duel">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#2b1708" />
+      <stop offset="65%" stop-color="#140b07" />
+      <stop offset="100%" stop-color="#0c0806" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="48%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgGlow)" />
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#gold)" stroke-width="5" stroke-opacity="0.55" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="url(#gold)" stroke-width="3" stroke-dasharray="14 10" stroke-opacity="0.7" />
+  <!-- Crossed arcane keys -->
+  <g stroke="url(#gold)" stroke-width="14" stroke-linecap="round" fill="none">
+    <line x1="146" y1="146" x2="366" y2="366" />
+    <line x1="366" y1="146" x2="146" y2="366" />
+    <circle cx="132" cy="132" r="28" fill="#0c0806" stroke-width="12" />
+    <circle cx="380" cy="132" r="28" fill="#0c0806" stroke-width="12" />
+    <line x1="176" y1="336" x2="148" y2="308" stroke-width="11" />
+    <line x1="196" y1="316" x2="174" y2="294" stroke-width="11" />
+  </g>
+  <!-- Center Brakebills crest shield -->
+  <path d="M256 146 L338 186 V266 C338 322 296 364 256 382 C216 364 174 322 174 266 V186 Z" fill="#180d07" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round" />
+  <!-- Four-point compass star -->
+  <polygon points="256,192 272,240 320,256 272,272 256,320 240,272 192,256 240,240" fill="url(#gold)" />
+  <!-- Top & bottom arcane diamonds -->
+  <polygon points="256,74 274,104 256,134 238,104" fill="#0c0806" stroke="url(#gold)" stroke-width="7" />
+  <polygon points="256,396 270,418 256,440 242,418" fill="#0c0806" stroke="url(#gold)" stroke-width="6" />
+</svg>
