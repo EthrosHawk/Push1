@@ -1,8 +1,8 @@
-// Push: The Magicians Ambient Card Duel — Offline Service Worker
+// Push: The Magicians Ambient Card Duel — Offline Service Worker (v2)
 // Uses relative paths so it works both at root and under GitHub Pages subfolders.
 
-const CACHE_NAME = 'push-pwa-v1';
-const FONT_CACHE_NAME = 'push-pwa-fonts-v1';
+const CACHE_NAME = 'push-pwa-v2';
+const FONT_CACHE_NAME = 'push-pwa-fonts-v2';
 
 // Populated automatically with all built assets during `vite build`.
 const CORE_ASSETS = [
@@ -52,6 +52,21 @@ self.addEventListener('message', (event) => {
   }
 });
 
+/**
+ * Safari throws a navigation error if a Service Worker returns a Response whose
+ * `redirected` flag is true (common on GitHub Pages subpath trailing-slash redirects).
+ * Reconstruct a clean Response when needed.
+ */
+async function cleanResponse(response) {
+  if (!response.redirected) return response;
+  const body = await response.clone().arrayBuffer();
+  return new Response(body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -84,37 +99,45 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests within this app
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests (HTML): network-first with cached index.html fallback for offline launches
+  // Navigation requests (HTML): network-first with safe redirect handling and offline fallback
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
+      fetch(request, { cache: 'no-cache' })
+        .then(async (response) => {
+          const safe = await cleanResponse(response);
+          if (safe.ok) {
+            const copy = safe.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           }
-          return response;
+          return safe;
         })
         .catch(async () => {
           const cache = await caches.open(CACHE_NAME);
-          return (
-            (await cache.match(request)) ||
+          const fallback =
             (await cache.match('./index.html')) ||
-            (await cache.match('./'))
-          );
+            (await cache.match('./')) ||
+            (await cache.match(request));
+          return fallback || Response.error();
         })
     );
     return;
   }
 
-  // Static assets (JS, CSS, images, icons, manifest): cache-first with background refresh
+  // Static assets (JS, CSS, images, icons, manifest):
+  // Never cache HTML 404 responses for non-HTML requests so broken deploys cannot poison the cache.
+  const expectsNonHtml = /\.(js|mjs|css|png|jpg|jpeg|webp|svg|woff2?|json)$/i.test(url.pathname);
+
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);
       const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === 'basic') {
-            cache.put(request, response.clone());
+        .then(async (response) => {
+          const contentType = response.headers.get('content-type') || '';
+          const isUnexpectedHtml = expectsNonHtml && contentType.includes('text/html');
+          if (response && response.ok && response.type === 'basic' && !isUnexpectedHtml) {
+            const safe = await cleanResponse(response);
+            cache.put(request, safe.clone());
+            return safe;
           }
           return response;
         })
